@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Forgot Password - QuickMart</title>
+    <link rel="stylesheet" href="cat.css">
+    <style>
+        /* OTP inputs override */
+        .input-field {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 24px 0;
+        }
+        .input-field input.otp-input {
+            height: 48px;
+            width: 48px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--gray-border);
+            outline: none;
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-align: center;
+            background-color: var(--gray-light);
+            transition: var(--transition);
+        }
+        .input-field input.otp-input:focus:not([disabled]) {
+            border-color: var(--primary);
+            background-color: var(--white);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+        }
+        .input-container {
+            position: relative;
+            width: 100%;
+        }
+        .password-info1, .password-info2 {
+            font-size: 12px;
+            color: var(--gray-medium);
+            margin-top: 2px;
+            margin-bottom: 12px;
+            text-align: left;
+            padding-left: 8px;
+            line-height: 1.4;
+        }
+        .toggle-icon1, .toggle-icon2 {
+            position: absolute;
+            right: 16px;
+            top: 24px;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: var(--transition);
+        }
+        .toggle-icon1:hover, .toggle-icon2:hover {
+            opacity: 0.9;
+        }
+        .error {
+            color: var(--accent-red);
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 8px;
+            text-align: center;
+        }
+        .rese {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .rese:hover {
+            color: var(--primary-hover);
+            text-decoration: underline;
+        }
+        p {
+            font-size: 14px;
+            color: var(--gray-medium);
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <h1 style="color: var(--primary); margin-bottom: 20px;">QuickMart</h1>
+
+        <div class="signup-box" id="step1" style="display: none;">
+            <h2>Forgot Password</h2>
+            <form id="forgot-form">
+                <input type="text" id="email" placeholder="Email ID" required>
+                <button type="submit">Continue</button>
+            </form>
+        </div>
+
+        <div class="signup-box" id="step2" style="display: none;">
+            <h2>Verify OTP</h2>
+            <p>Enter the verification code sent to your Email ID</p>
+            <form id="otp-form">
+                <div class="input-field">
+                    <input type="text" maxlength="1" class="otp-input" required>
+                    <input type="text" maxlength="1" class="otp-input" disabled required>
+                    <input type="text" maxlength="1" class="otp-input" disabled required>
+                    <input type="text" maxlength="1" class="otp-input" disabled required>
+                </div>
+                <p>Didn't receive the code? <a href="#" class="rese" id="resend-btn">Resend</a></p>
+                <button type="submit" id="verify-btn" disabled>Verify</button>
+            </form>
+        </div>
+
+        <div class="signup-box" id="step3" style="display: none;">
+            <h2>Reset Password</h2>
+            <form id="reset-form">
+                <div class="input-container">
+                    <input type="password" id="password" placeholder="New Password" required>
+                    <p class="password-info1">Passwords must be at least 8 characters.</p>
+                    <p class="password-info2">Password must include at least one uppercase letter, one lowercase letter, one number, and one special character.</p>
+                    <img src="images/pass_show.jpg" alt="Show Password" id="toggleIcon1" class="toggle-icon1" onclick="togglePassword1()">
+                </div>
+                <div class="input-container">
+                    <input type="password" id="confirm-password" placeholder="Confirm Password" required>
+                    <img src="images/pass_show.jpg" alt="Show Password" id="toggleIcon2" class="toggle-icon2" onclick="togglePassword2()">
+                </div>
+                <p id="error-message" class="error"></p> 
+                <button type="submit">Confirm</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Step Navigation
+        const step1 = document.getElementById("step1");
+        const step2 = document.getElementById("step2");
+        const step3 = document.getElementById("step3");
+
+        step1.style.display = "block";
+
+    
+        const errorMessage = document.getElementById("error-message");
+
+
+        document.getElementById("forgot-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const input = document.getElementById("email").value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailRegex.test(input)) {
+                alert("Enter a valid email address.");
+                return;
+            }
+
+            step1.style.display = "none";
+            step2.style.display = "block";
+        });
+
+        const inputs = document.querySelectorAll(".otp-input");
+        const verifyBtn = document.getElementById("verify-btn");
+        const resendBtn = document.getElementById("resend-btn");
+
+        function isOtpComplete() {
+            return [...inputs].every(input => input.value.trim() !== "");
+        }
+
+        inputs.forEach((input, index) => {
+            input.addEventListener("input", (e) => {
+                input.value = input.value.replace(/[^0-9]/g, "");
+                if (input.value && index < inputs.length - 1) {
+                    inputs[index + 1].removeAttribute("disabled");
+                    inputs[index + 1].focus();
+                }
+                verifyBtn.disabled = !isOtpComplete();
+            });
+
+            input.addEventListener("keydown", (e) => {
+                if (e.key === "Backspace" && input.value === "" && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+
+        document.getElementById("otp-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (isOtpComplete()) {
+                alert("OTP Verified Successfully");
+                step2.style.display = "none";
+                step3.style.display = "block";
+            } else {
+                alert("Please complete the OTP");
+            }
+        });
+
+        resendBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            alert("OTP resent!");
+            location.reload();
+        });
+
+        function togglePassword1() {
+            const password = document.getElementById("password");
+            password.type = password.type === "password" ? "text" : "password";
+        }
+
+        function togglePassword2() {
+            const confirm = document.getElementById("confirm-password");
+            confirm.type = confirm.type === "password" ? "text" : "password";
+        }
+
+        document.getElementById("reset-form").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            errorMessage.textContent = ""; 
+
+            const password = document.getElementById("password").value.trim();
+            const confirmPassword = document.getElementById("confirm-password").value.trim();
+            const email = document.getElementById("email").value.trim();
+
+            let passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{}|]).{8,}$/;
+
+            if ( !password || !confirmPassword) {
+                errorMessage.textContent = "All fields are required";
+                return;
+            }
+
+            if (password.length < 8) {
+                errorMessage.textContent = "Password must be at least 8 characters long";
+                return;
+            }
+
+           if (password.length > 128) {
+                errorMessage.textContent = "Password must not exceed 128 characters";
+                return;
+           }
+            if (!passwordRegex.test(password)) {
+                errorMessage.textContent = "Password must include at least one uppercase, one lowercase, one number and one special character";
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match.");
+                return;
+            }
+
+            try {
+                const response = await fetch("http://localhost:5000/reset-password", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ email, newPassword: password })
+                });
+
+                const data = await response.json();
+                if (response.ok) {
+                    alert("Password reset successful.you can now login");
+                    window.location.href = "login.html"; 
+                }else {
+                    errorMessage.textContent = result.error;
+                }
+            } catch (error) {
+                errorMessage.textContent = "Error.Password is the same as old one";
+            }
+        });
+    </script>
+</body>
+</html>

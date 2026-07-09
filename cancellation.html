@@ -1,0 +1,106 @@
+<html>
+<head>
+    <title>Cancellation Policy</title>
+    <link rel="stylesheet" href="cat.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="temp.js"></script>
+    <style>
+        h2 {
+            margin-bottom: 24px;
+            font-size: 26px;
+            font-weight: 800;
+            text-align: center;
+        }
+        h3 {
+            margin-top: 24px;
+            margin-bottom: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-hover);
+        }
+        p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--gray-medium);
+            margin-bottom: 20px;
+        }
+        ul {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        ul li {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="topnav">
+        <div class="logo" onclick="window.location.href='homepg.html'">QuickMart</div>
+        <input type="text" id="loc" placeholder="Enter Pincode" maxlength="6">
+        <a class="NavLogo" href="homepg.html">🏠Home</a>
+        <input type="text" id="search-bar" placeholder="Search QuickMart" onkeyup="redirectToSearch(event)">
+        <div class="user">
+            <a class="NavLogo" href="login2.html">Login👤</a>
+        </div>
+        <div class="cart">
+            <a class="NavLogo" href="cart2.html">Cart🛒<i class="shopping-cart"></i> <span id="cart-count"></span></a>
+        </div>
+        <div class="nav3" id="menu-toggle">☰</div>
+    </nav>
+    <div id="sidebar">
+        <a href="profile.html" class="sidebar-link">My Profile</a>
+        <a href="myorders.html" class="sidebar-link">My Orders</a>
+        <a href="#" class="sidebar-link" id="logout">Logout</a>
+    </div>
+    <div class="categories-nav">
+        <a href="fruits.html">Fruits & Vegetables</a>
+        <a href="home.html">Home & Kitchen</a>
+        <a href="packaged.html">Packaged Foods</a>
+        <a href="personalcare.html">Personal Care</a>
+    </div>
+
+    <div class="orders-container">
+        <div class="signup-box" style="max-width: 800px; margin: 32px auto; text-align: left;">
+            <h2>Cancellation Policy</h2>
+            <p>At QuickMart, we strive to ensure customer satisfaction. If you need to cancel an order, please review our policy below.</p>
+
+            <h3>Order Cancellation</h3>
+            <ul>
+                <li>Orders can be canceled within <strong>30 minutes</strong> of placing the order.</li>
+                <li>Cancellation is not allowed once the order is shipped.</li>
+                <li>If an order is still in the <strong>processing stage</strong>, you can cancel it from your account.</li>
+                <li>Refunds (if applicable) will be processed within <strong>5-7 business days</strong>.</li>
+            </ul>
+
+            <h3>Refund Policy</h3>
+            <ul>
+                <li>If a canceled order is eligible for a refund, the amount will be credited to your original payment method.</li>
+                <li>Refund processing times may vary based on your payment provider.</li>
+            </ul>
+
+            <h3>Exceptions</h3>
+            <ul>
+                <li>Perishable items such as fruits and vegetables are <strong>non-cancellable</strong> once packed.</li>
+                <li>Special discounts or promotional orders may have separate cancellation terms.</li>
+            </ul>
+
+            <div style="text-align: center; margin-top: 32px;">
+                <a href="homepg.html" class="start-shopping" style="width: 200px;">Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-links">
+            <a href="aboutus.html">About Us</a>
+            <a href="contactus.html">Contact Us</a>
+            <a href="cancellation.html">Cancellation Policy</a>
+        </div>
+        <p>&copy; 2026 QuickMart. All rights reserved.</p>
+    </div>
+
+</body>
+</html>

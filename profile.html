@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View & Edit Profile</title>
+    <link rel="stylesheet" href="cat.css">
+    <style>
+        label {
+            margin-top: 14px;
+            color: var(--gray-medium);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        input, textarea {
+            margin-top: 4px;
+            margin-bottom: 8px;
+        }
+        .btn-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn-container button, .btn-container a {
+            flex: 1 1 calc(50% - 6px);
+            min-width: 120px;
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="signup-box" style="max-width: 480px; height: auto;">
+            <h2>My Profile</h2>
+            <label>Name</label>
+            <input type="text" id="name" disabled>
+
+            <label>Phone Number</label>
+            <input type="text" id="phone" disabled>
+
+            <label>Address</label>
+            <textarea id="address" disabled></textarea>
+
+            <label>Email</label>
+            <input type="text" id="email" disabled>
+
+            <div class="btn-container">
+                <button class="edit-btn" onclick="enableEdit()">Edit Profile</button>
+                <button class="save-btn" onclick="saveChanges()" style="display: none;">Save Changes</button>
+                <button class="cancel-btn" onclick="cancelEdit()" style="display: none;">Cancel</button>
+                <a href="homepg.html" class="start-shopping">Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        let originalValues = {};
+
+        $(document).ready(function () {
+            $.get('/profile', function (data) {
+                $('#name').val(data.name);
+                $('#phone').val(data.phone);
+                $('#address').val(data.address);
+                $('#email').val(data.email);
+
+                originalValues = {
+                    name: data.name,
+                    phone: data.phone,
+                    address: data.address
+                };
+            }).fail(function (err) {
+                alert("Failed to load profile.");
+                console.error(err);
+            });
+        });
+
+        function enableEdit() {
+            $('#name, #phone, #address').prop('disabled', false);
+            $('.edit-btn').hide();
+            $('.save-btn, .cancel-btn').show();
+        }
+
+        function cancelEdit() {
+            $('#name').val(originalValues.name);
+            $('#phone').val(originalValues.phone);
+            $('#address').val(originalValues.address);
+            $('#name, #phone, #address').prop('disabled', true);
+            $('.edit-btn').show();
+            $('.save-btn, .cancel-btn').hide();
+        }
+
+        function saveChanges() {
+    const name = $('#name').val().trim();
+    const phone = $('#phone').val().trim();
+    const address = $('#address').val().trim();
+
+    if (!name || !phone || !address) {
+        alert("All fields are required.");
+        return;
+    }
+
+    if (!/^[A-Z][a-zA-Z ]{1,49}$/.test(name)) {
+        alert("Name must start with a capital letter and be 2–50 alphabetic characters.");
+        return;
+    }
+
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+        alert("Phone must be 10 digits starting with 6, 7, 8 or 9.");
+        return;
+    }
+
+    if (!/^.+(,.+)*\s*Chennai-600[01]\d{2}$/.test(address)) {
+        alert("Address must end with Chennai-6000xx or 6001xx.");
+        return;
+    }
+
+    const updatedData = { name, phone, address };
+
+    $.post('/update-profile', updatedData, function (res) {
+        alert("Profile updated successfully!");
+        $('#name, #phone, #address').prop('disabled', true);
+        $('.edit-btn').show();
+        $('.save-btn, .cancel-btn').hide();
+
+        originalValues = { ...updatedData };
+    }).fail(function (err) {
+        alert("Failed to update profile.");
+        console.error(err);
+    });
+}
+
+    </script>
+</body>
+</html>

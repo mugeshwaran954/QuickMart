@@ -1,0 +1,178 @@
+<html>
+<head>
+    <title>Contact Us | QuickMart</title>
+    <link rel="stylesheet" href="cat.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="temp.js"></script>
+    <style>
+        .contact-container {
+            display: flex;
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border: 1px solid var(--gray-border);
+        }
+        .contact-box {
+            width: 40%;
+            background-color: var(--primary-light);
+            padding: 40px;
+            border-right: 1px solid var(--gray-border);
+            text-align: left;
+        }
+        .contact-box h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+        .contact-box p {
+            font-size: 14px;
+            color: var(--gray-medium);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+        .contact-info p {
+            font-size: 14px;
+            color: var(--dark);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+        .contact-info p strong {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray-medium);
+            margin-bottom: 4px;
+        }
+        .social-links {
+            margin-top: 32px;
+            border-top: 1px solid var(--gray-border);
+            padding-top: 24px;
+        }
+        .social-links p strong {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray-medium);
+            display: block;
+            margin-bottom: 12px;
+        }
+        .social-links a {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .social-links a:hover {
+            color: var(--primary-hover);
+            text-decoration: underline;
+        }
+        .contact-form {
+            width: 60%;
+            padding: 40px;
+            background-color: var(--white);
+            text-align: left;
+        }
+        .contact-form h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 24px;
+        }
+        .contact-form input, .contact-form textarea {
+            margin-bottom: 16px;
+        }
+        .contact-form button {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            margin-top: 8px;
+        }
+        @media (max-width: 768px) {
+            .contact-container {
+                flex-direction: column;
+                margin: 20px 16px;
+            }
+            .contact-box, .contact-form {
+                width: 100%;
+                padding: 24px;
+                border-right: none;
+                border-bottom: 1px solid var(--gray-border);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="topnav">
+        <div class="logo" onclick="window.location.href='homepg.html'">QuickMart</div>
+        <input type="text" id="loc" placeholder="Enter Pincode" maxlength="6">
+        <a class="NavLogo" href="homepg.html">🏠Home</a>
+        <input type="text" id="search-bar" placeholder="Search QuickMart" onkeyup="redirectToSearch(event)">
+        <div class="user">
+            <a class="NavLogo" href="login2.html">Login👤</a>
+        </div>
+        <div class="cart">
+            <a class="NavLogo" href="cart2.html">Cart🛒<i class="shopping-cart"></i> <span id="cart-count"></span></a>
+        </div>
+        <div class="nav3" id="menu-toggle">☰</div>
+    </nav>
+    <div id="sidebar">
+        <a href="profile.html" class="sidebar-link">My Profile</a>
+        <a href="myorders.html" class="sidebar-link">My Orders</a>
+        <a href="#" class="sidebar-link" id="logout">Logout</a>
+    </div>
+    <div class="categories-nav">
+        <a href="fruits.html">Fruits & Vegetables</a>
+        <a href="home.html">Home & Kitchen</a>
+        <a href="packaged.html">Packaged Foods</a>
+        <a href="personalcare.html">Personal Care</a>
+    </div>
+
+    <section class="contact-container">
+        <div class="contact-box">
+            <h2>Contact Us</h2>
+            <p>Have any questions? We're here to help!</p>
+            <br>
+            <br>
+            <div class="contact-info">
+                <p><strong>Address:</strong> No 11, 2nd Street, T Nagar, Chennai, India – 600001</p>
+                <p><strong>Phone:</strong> +91 98765 43210</p>
+                <p><strong>Email:</strong> quickmart_support2025@gmail.com</p>
+                <p><strong>Working Hours:</strong> Mon-Sat: 9:00 AM – 9:00 PM</p>
+            </div>
+            <br><br>
+            <div class="social-links">
+                <p><strong>Follow us on:</strong></p>
+                <a href="https://www.facebook.com">Facebook</a> | <a href="https://www.instagram.com">Instagram</a> | <a href="https://www.twitter.com">Twitter</a>
+            </div><br><br>
+            <a href="homepg.html" class="start-shopping">Back to Home</a>
+        </div>
+
+        <div class="contact-form">
+            <h2>Send a Message</h2>
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="email" placeholder="Your Email" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" required>
+                <input type="tel" id="phone" placeholder="Your Phone Number" pattern="^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$" required>
+                <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+                <button type="submit" onclick="contactForm()">Send Message</button>
+            </form>
+        </div>
+        
+    </section>
+    <script>
+
+        function contactForm(){
+
+            var name = document.getElementById("name").value;
+            alert("Thank you, " + name + "! Your message has been sent successfully.");
+           document.getElementById("contactForm").reset();
+        };       
+    </script>
+
+</body>
+</html>

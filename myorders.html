@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Orders</title>
+    <link rel="stylesheet" href="cat.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="temp.js"></script>
+    <style>
+        .orders-container {
+            max-width: 800px;
+            margin: 32px auto;
+            padding: 0 16px;
+        }
+        .order-item {
+            background: var(--white);
+            border: 1px solid var(--gray-border);
+            padding: 24px;
+            margin-bottom: 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .order-item:hover {
+            box-shadow: var(--shadow-md);
+            border-color: rgba(16, 185, 129, 0.15);
+        }
+        .order-item p {
+            margin: 8px 0;
+            font-size: 14px;
+            color: var(--gray-medium);
+        }
+        .order-item p strong {
+            color: var(--dark);
+        }
+        .product-list {
+            display: flex;
+            align-items: center;
+            margin-top: 14px;
+            padding: 12px;
+            background-color: var(--gray-light);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--gray-border);
+        }
+        .product-details p {
+            margin: 4px 0;
+        }
+        .status {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-top: 8px;
+        }
+        .status.processing {
+            color: #d97706;
+            background-color: #fef3c7;
+        }
+        .status.shipped {
+            color: #059669;
+            background-color: #d1fae5;
+        }
+        .cancel-btn {
+            margin-top: 16px;
+            padding: 10px 20px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="topnav">
+        <div class="logo" onclick="window.location.href='homepg.html'">QuickMart</div>
+        <input type="text" id="loc" placeholder="Enter Pincode" maxlength="6">
+        <a class="NavLogo" href="homepg.html">🏠Home</a>
+        <input type="text" id="search-bar" placeholder="Search QuickMart" onkeyup="redirectToSearch(event)">
+        <div class="user">
+            <a class="NavLogo" href="login2.html">Login👤</a>
+        </div>
+        <div class="cart">
+            <a class="NavLogo" href="cart2.html">Cart🛒<i class="shopping-cart"></i> <span id="cart-count"></span></a>
+        </div>
+        <div class="nav3" id="menu-toggle">☰</div>
+    </nav>
+    <div id="sidebar">
+        <a href="profile.html" class="sidebar-link">My Profile</a>
+        <a href="myorders.html" class="sidebar-link">My Orders</a>
+        <a href="#" class="sidebar-link" id="logout">Logout</a>
+    </div>
+    <div class="categories-nav">
+        <a href="fruits.html">Fruits & Vegetables</a>
+        <a href="home.html">Home & Kitchen</a>
+        <a href="packaged.html">Packaged Foods</a>
+        <a href="personalcare.html">Personal Care</a>
+    </div>
+
+    <div class="orders-container">
+        <h2 style="text-align: left; margin-bottom: 24px; font-weight: 800; font-size: 28px;">My Orders</h2>
+        <div id="order-list"></div>
+    </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    fetch("/myorders")
+        .then(response => response.json())
+        .then(data => {
+            if (!data.success) {
+                alert(data.message); 
+                return;
+            }
+            renderOrders(data.orders);
+        })
+        .catch(err => console.error("Error fetching orders:", err));
+});
+
+function renderOrders(orders) {
+    const container = document.getElementById("order-list");
+    container.innerHTML = ""; 
+
+    orders.forEach(order => {
+        const orderDiv = document.createElement("div");
+        orderDiv.className = "order-item";
+        orderDiv.id = `order-${order.order_id}`;
+
+        const statusClass = getStatusClass(order.status);
+        const disableCancel = (order.status === "shipped" || order.status === "delivered");
+
+        let html = `
+            <p><strong>Order ID:</strong> #${order.order_id}</p>
+        `;
+
+        order.items.forEach(item => {
+            html += `
+                <div class="product-list">
+                    <div class="product-details">
+                        <p><strong>${item.product_name}</strong></p>
+                        <p>Price: ₹${item.price} × ${item.quantity}</p>
+                    </div>
+                </div>
+            `;
+        });
+
+        html += `
+            <p><strong>Total:</strong> ₹${order.total}</p>
+            <p class="status ${statusClass}"><strong>Status:</strong> ${order.status}</p>
+            <button class="cancel-btn" onclick="cancelOrder('${order.order_id}', this)" ${disableCancel ? "disabled" : ""}>Cancel Order</button>
+        `;
+
+        orderDiv.innerHTML = html;
+        container.appendChild(orderDiv);
+    });
+}
+
+function getStatusClass(status) {
+    if (status === "processing" || status === "placed") return "processing";
+    if (status === "shipped" || status === "delivered") return "shipped"; 
+    return "";
+}
+
+function cancelOrder(orderId, button) {
+    const confirmCancel = confirm("Are you sure you want to cancel this order?");
+    if (!confirmCancel) return;
+
+    fetch("/cancel-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ order_id: orderId })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+        if (data.success) {
+            document.getElementById(`order-${orderId}`).remove();
+        }
+    })
+    .catch(err => console.error("Cancel failed:", err));
+}
+</script>
+
+
+</body>
+</html>
